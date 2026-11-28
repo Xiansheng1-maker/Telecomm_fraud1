@@ -1,0 +1,44 @@
+# =====================================================================
+# MoE–Bayesian–KAN 电信诈骗识别框架 —— 依赖清单
+# 适用 Python 3.10 / 3.11 / 3.12（已在 3.12.11 + CUDA 12.4 上验证）
+#
+# 安装：
+#   pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cu124
+#   pip install -r requirements1.txt
+#
+# 如需 CPU-only 环境：
+#   pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+# =====================================================================
+
+# ---------- 深度学习框架（GPU 版需按上文从 PyTorch 官方源单独安装） ----------
+torch==2.6.0
+
+# ---------- 数值与数据处理 ----------
+# numpy 固定在 1.x：pandas 2.2、scikit-learn 1.4 与 numpy 2.x 组合存在兼容风险
+numpy==1.26.4
+pandas==2.2.3
+
+# ---------- 机器学习工具（划分 / 标准化 / 指标 / t-SNE） ----------
+# 重要：必须 < 1.5。
+# MOEvisual.py 与 PINNvisua.py 的 TSNE(n_iter=1000) 在 scikit-learn>=1.5 中
+# 该参数已被 max_iter 取代，会触发告警甚至 TypeError。
+scikit-learn==1.4.0
+
+# ---------- 绘图 ----------
+matplotlib==3.9.2
+
+# ---------- 进度条（REINFORCE 插补训练循环使用） ----------
+tqdm==4.66.5
+
+
+# =====================================================================
+# 说明
+# ---------------------------------------------------------------------
+# 1. 代码不依赖 torchvision；原始 requirements.txt 中的 torch==1.2.0 与
+#    torchvision==0.4.0 属旧版交通流项目残留，与本仓库代码不兼容
+#    （本仓库使用 torch.distributions、torch.linalg 风格的高版本 API）。
+# 2. 未列出 scipy / seaborn / tensorboard：源码未引用。
+# 3. 全部依赖均为纯 Python 轮子或 CUDA 预编译轮子，无需本地编译。
+# 4. 若需在其他 CUDA 版本运行，仅替换 torch 的 index-url（cu118 / cu121 / cu124），
+#    其余版本保持不变。
+# =====================================================================
